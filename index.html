@@ -3130,7 +3130,7 @@ installDrag(root,{
  play:(i,r)=>step(i,r)
 });
 let friendLobby=false,friend=null,friendDeck='red',friendMessage='',friendPending=false;
-const friendEndpoint="";
+const friendEndpoint="https://night-parade-friends-preview.night-parade-tcg.workers.dev";
 const friendId=()=>location.hash.match(/^#room=([0-9a-f]{32})$/)?.[1]??null;
 const seatKey=id=>'night-parade.friend-seat.v1:'+id;
 function storedSeat(id){try{return sessionStorage.getItem(seatKey(id))}catch{return null}}
