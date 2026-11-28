@@ -1249,6 +1249,104 @@ body.in-match #root{position:relative;z-index:1}
 @media(max-height:675px){.versus-lobby .home-hero{margin-block:.15rem .6rem}.versus-lobby .home-hero h1{margin-block:.2rem}.versus-lobby .home-hero p{margin-top:.25rem}.versus-panel{padding:.65rem}.versus-select .home-decks:has(> .deck-choice:nth-child(5)){--deck-visible-rows:3}}
 @media(max-width:610px){.versus-grid{grid-template-columns:minmax(0,1fr);gap:.55rem}.versus-lobby .versus-actions{margin-top:0}.versus-select .home-decks:has(> .deck-choice:nth-child(4)){max-height:8.6rem;overflow:auto}.versus-browser .versus-list{max-height:25dvh}.versus-lobby .menu-credit{margin-top:.55rem}}
 
+
+/* How to play: only applies when the illustrated guide is open. */
+#dialog:has(.guide-flow){
+ box-sizing:border-box;width:min(760px,calc(100vw - 118px));max-width:none;
+ max-height:none;overflow:visible;padding:0;
+ color:#f1dccd;background:#241a28;
+ border:1px solid #a27367;border-radius:14px;
+ box-shadow:0 22px 68px #07050bd4,0 0 0 4px #19131b7a;
+}
+#dialog:has(.guide-flow)::backdrop{background:#0d0915a8;backdrop-filter:blur(2px)}
+#dialog:has(.guide-flow) #dialog-body{
+ max-height:calc(100dvh - 70px);overflow:auto;box-sizing:border-box;
+ border-radius:inherit;padding:30px 34px 25px;
+ background:radial-gradient(ellipse at 50% 0,#4e293b60,transparent 53%),linear-gradient(155deg,#2f212f,#211924);
+}
+#dialog:has(.guide-flow) .dialog-close{
+ inset-block-start:0;inset-inline-end:auto;inset-inline-start:calc(100% + 12px);
+ width:38px;height:38px;border-radius:9px;
+}
+#dialog:has(.guide-flow) .guide-flow{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:29px;
+ position:relative;list-style:none;padding:0;margin:0 0 25px;
+}
+#dialog:has(.guide-flow) .guide-flow li{
+ position:relative;display:grid;gap:3px;place-content:center;justify-items:center;
+ min-height:68px;margin:0;border:1px solid #966753;border-radius:9px;
+ background:linear-gradient(155deg,#4d303b,#352331);color:#ffdfb7;
+ box-shadow:inset 0 0 0 3px #30202c,inset 0 0 0 4px #835b5347;
+}
+#dialog:has(.guide-flow) .guide-flow small{font-size:10px;font-weight:700;letter-spacing:.2em;color:#deb092}
+#dialog:has(.guide-flow) .guide-flow strong{font:600 20px/1.1 Georgia,serif;letter-spacing:.015em}
+#dialog:has(.guide-flow) .guide-flow li:not(:last-child)::after{
+ content:"";position:absolute;top:50%;left:calc(100% + 6px);transform:translateY(-50%);
+ width:17px;height:10px;background:#d7a375;
+ clip-path:polygon(0 41%,70% 41%,70% 7%,100% 50%,70% 93%,70% 59%,0 59%);
+}
+#dialog:has(.guide-flow) h2{
+ border-top:1px solid #82595b80;padding-top:20px;
+ color:#ffe3bf;font:600 31px/1.1 Georgia,serif;margin:0 0 13px;
+}
+#dialog:has(.guide-flow) p{
+ border-top:1px solid #82595b80;padding-top:13px;
+ margin:16px 0 0;font-size:12px;line-height:1.55;color:#e1c3b1;
+}
+#dialog:has(.guide-flow) a{color:#ffd3a5;text-underline-offset:3px}
+@media(max-width:600px){
+ #dialog:has(.guide-flow){width:calc(100vw - 28px);max-width:none}
+ #dialog:has(.guide-flow) .dialog-close{inset-inline-start:auto;inset-inline-end:0;inset-block-start:-46px}
+ #dialog:has(.guide-flow) #dialog-body{padding:19px 14px;max-height:calc(100dvh - 104px)}
+ #dialog:has(.guide-flow) .guide-flow{gap:13px}
+ #dialog:has(.guide-flow) .guide-flow li{min-height:49px}
+ #dialog:has(.guide-flow) .guide-flow strong{font-size:14px}
+ #dialog:has(.guide-flow) .guide-flow li:not(:last-child)::after{width:9px;left:calc(100% + 2px)}
+}
+#dialog:has(.guide-flow),#dialog:has(.guide-flow) .dialog-close,#dialog:has(.guide-flow)::backdrop{animation:none!important;transition:none!important}
+@media(max-width:600px){#dialog:has(.guide-flow) #dialog-body{max-height:calc(100dvh - 110px)!important}}
+#dialog:has(.guide-flow) .guide-basics{display:grid;grid-template-columns:86px minmax(0,1fr);margin:0;column-gap:14px;row-gap:9px;font-size:14px;line-height:1.45}
+#dialog:has(.guide-flow) .guide-basics dt{font-weight:700;color:#efc29e}
+#dialog:has(.guide-flow) .guide-basics dd{margin:0}
+#dialog:has(.guide-flow) .guide-goal{display:block;margin-bottom:7px;font-size:14px;color:#f1dccd}
+#dialog:has(.guide-flow) .guide-goal b{color:#ffdfb7;margin-right:8px}
+@media(max-width:600px){#dialog:has(.guide-flow) .guide-basics{grid-template-columns:65px minmax(0,1fr);gap:8px}}
+#dialog:has(.guide-flow){width:min(1190px,calc(100vw - 118px));transform:none!important}
+#dialog:has(.guide-flow) #dialog-body{padding:24px 30px 21px;max-height:calc(100dvh - 66px);background:radial-gradient(ellipse at 50% 0,#42283a 0%,transparent 57%),#251b2a}
+#dialog:has(.guide-flow) .guide-flow{margin:0 0 17px;gap:29px}
+#dialog:has(.guide-flow) .guide-flow li{min-height:55px}
+#dialog:has(.guide-flow) h2{padding-top:15px;margin:0 0 12px}
+#dialog:has(.guide-flow) .guide-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+#dialog:has(.guide-flow) .guide-columns section{min-width:0}
+#dialog:has(.guide-flow) .guide-columns section+section{border-inline-start:1px solid #92656b72;padding-inline-start:24px}
+#dialog:has(.guide-flow) .guide-columns h3{font:600 12px/1.25 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.15em;color:#d4a683;margin:0 0 3px}
+#dialog:has(.guide-flow) .guide-basics{display:grid;grid-template-columns:1fr;gap:0;font-size:13px;line-height:1.4}
+#dialog:has(.guide-flow) .guide-basics dt{border-top:1px solid #89647154;padding-top:8px;margin-top:8px;font:600 17px/1.2 Georgia,serif;color:#ffdebb}
+#dialog:has(.guide-flow) .guide-basics dt:first-child{border-top:0;margin-top:0}
+#dialog:has(.guide-flow) .guide-basics dd{padding:4px 0 0}
+#dialog:has(.guide-flow) .guide-basics .has-figure{display:grid;grid-template-columns:minmax(0,1fr) 126px;align-items:center;gap:10px}
+#dialog:has(.guide-flow) .guide-figure{margin:0;padding:2px 3px 4px;background:radial-gradient(ellipse at center,#52304080,transparent 86%),#211925;border:1px solid #805858;border-radius:7px;text-align:center}
+#dialog:has(.guide-flow) .guide-figure svg{display:block;width:100%;height:39px}
+#dialog:has(.guide-flow) .guide-figure figcaption{line-height:1.2}
+#dialog:has(.guide-flow) .guide-figure strong{display:none}
+#dialog:has(.guide-flow) .guide-figure small{font-size:9.5px;color:#e3c2af;letter-spacing:0}
+#dialog:has(.guide-flow) p{margin-top:13px;padding-top:9px}
+#dialog:has(.guide-flow) .guide-goal{margin-bottom:2px}
+@media(max-width:760px){
+ #dialog:has(.guide-flow){width:calc(100vw - 28px)}
+ #dialog:has(.guide-flow) .dialog-close{inset-inline-start:auto;inset-inline-end:0;inset-block-start:-46px}
+ #dialog:has(.guide-flow) #dialog-body{padding:16px 14px;max-height:calc(100dvh - 110px)}
+ #dialog:has(.guide-flow) .guide-columns{grid-template-columns:1fr;gap:18px}
+ #dialog:has(.guide-flow) .guide-columns section+section{border-inline-start:0;padding-inline-start:0}
+ #dialog:has(.guide-flow) .guide-flow{gap:13px}
+ #dialog:has(.guide-flow) .guide-flow strong{font-size:14px}
+ #dialog:has(.guide-flow) .guide-flow li:not(:last-child)::after{width:9px;left:calc(100% + 2px)}
+ #dialog:has(.guide-flow) .guide-basics .has-figure{grid-template-columns:minmax(0,1fr) 108px}
+}
+@media(min-width:1500px){#dialog:has(.guide-flow) .guide-basics{font-size:14px}#dialog:has(.guide-flow) .guide-figure small{font-size:10px}}
+#dialog:has(.guide-flow) .guide-basics dt{padding-top:6px;margin-top:5px} #dialog:has(.guide-flow) .guide-basics dt:first-child{margin-top:0} #dialog:has(.guide-flow) .guide-figure svg{height:36px} #dialog:has(.guide-flow) .guide-flow{margin-bottom:13px} #dialog:has(.guide-flow) h2{margin-bottom:7px} #dialog:has(.guide-flow) #dialog-body{padding-block:17px 15px} #dialog:has(.guide-flow) .guide-flow li{min-height:48px} #dialog:has(.guide-flow) .guide-basics{line-height:1.33} #dialog:has(.guide-flow) .guide-figure{padding-block:0 2px} #dialog:has(.guide-flow) p{margin-top:10px;padding-top:7px}
+@media(min-width:1050px){#dialog:has(.guide-flow){width:min(1280px,calc(100vw - 118px))} #dialog:has(.guide-flow) .guide-columns{grid-template-columns:minmax(0,44fr) minmax(0,56fr)} #dialog:has(.guide-flow) .guide-columns section+section .has-figure{grid-template-columns:minmax(0,1fr) 144px}}
+#dialog:has(.guide-flow) #dialog-body:focus-visible{outline:2px solid #ffcc86;outline-offset:-3px}
 </style></head>
 <body class="on-home"><header><button id="home" aria-label="Horo-Beat home"><span class="stamp">滅</span><span>HORO-BEAT<small>NIGHT PARADE</small></span></button><span class="badge">UNOFFICIAL · SOLO PLAY</span><button id="motion" class="quiet header-action" aria-label="FX on" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M4.9 4.9l3.5 3.5m7.2 7.2 3.5 3.5m0-14.2-3.5 3.5m-7.2 7.2-3.5 3.5"/><path d="m12 9 3 3-3 3-3-3z"/></svg><span>FX on</span></button><details id="audio-settings" class="audio-settings">
 <summary class="audio-summary" aria-label="Audio settings" title="Audio settings"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg><span>Audio</span></summary>
@@ -1264,6 +1362,24 @@ body.in-match #root{position:relative;z-index:1}
 <audio id="menu-music" loop preload="none" src="/assets/yokais-rhythm.mp3"></audio>
 <audio id="match-music" loop preload="none" src="/assets/heavenly-clash.mp3"></audio>
 <dialog id="dialog"><button type="button" class="dialog-close" aria-label="Close dialog" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div id="dialog-body"></div></dialog>
+<template id="how-to-play-guide"><ol class="guide-flow" aria-label="Phase order"><li><small aria-hidden="true">01</small><strong>Draw</strong></li><li><small aria-hidden="true">02</small><strong>Ena Charge</strong></li><li><small aria-hidden="true">03</small><strong>Summon</strong></li><li><small aria-hidden="true">04</small><strong>Battle</strong></li></ol><h2 id="guide-concept-title">How to play</h2><div class="guide-columns">
+     <section aria-labelledby="summon-guide-title"><h3 id="summon-guide-title">Prepare &amp; summon</h3><dl class="guide-basics">
+      <dt>Set up</dt><dd>Shuffle your 50-card deck and draw six. You may shuffle them back and redraw once. Set five cards from the top of your deck face down as Hearts and the next card face up as Ena.</dd>
+      <dt>Draw</dt><dd>Draw one card. Both players skip this step in round one.</dd>
+      <dt>Ena Charge</dt><dd class="has-figure"><span class="rule-copy">You may move one card from your hand to your Ena zone, face up.</span><figure class="guide-figure"><svg viewBox="0 0 198 66" aria-hidden="true"><g transform="translate(44 34) rotate(-21)" color="#d99b73"><rect x="-16" y="-23" width="32" height="46" rx="4" fill="#432938" stroke="currentColor"></rect><rect x="-12.5" y="-19.5" width="25" height="39" rx="2" fill="none" stroke="currentColor" stroke-opacity=".4"></rect></g><g transform="translate(56 34) rotate(-7)" color="#d99b73"><rect x="-16" y="-23" width="32" height="46" rx="4" fill="#432938" stroke="currentColor"></rect><rect x="-12.5" y="-19.5" width="25" height="39" rx="2" fill="none" stroke="currentColor" stroke-opacity=".4"></rect></g><g transform="translate(68 34) rotate(8)" color="#d99b73"><rect x="-16" y="-23" width="32" height="46" rx="4" fill="#432938" stroke="currentColor"></rect><rect x="-12.5" y="-19.5" width="25" height="39" rx="2" fill="none" stroke="currentColor" stroke-opacity=".4"></rect><g fill="#deab83"><path d="M0-10C2-4 3-2 10 0C3 2 2 4 0 10C-2 4-3 2-10 0C-3-2-2-4 0-10Z"></path></g></g><path d="M94 33h23m-6-5 6 5-6 5" fill="none" stroke="#e3ad7d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><g transform="translate(146 34) rotate(0)" color="#a4d6ca"><rect x="-16" y="-23" width="32" height="46" rx="4" fill="#244246" stroke="currentColor"></rect><rect x="-12.5" y="-19.5" width="25" height="39" rx="2" fill="none" stroke="currentColor" stroke-opacity=".4"></rect><g fill="#bfe5de"><path d="M0-10C2-4 3-2 10 0C3 2 2 4 0 10C-2 4-3 2-10 0C-3-2-2-4 0-10Z"></path></g></g></svg><figcaption><strong>Ena Charge</strong><small>Hand → Ena</small></figcaption></figure></dd>
+      <dt>Summon</dt><dd class="has-figure"><span class="rule-copy">Tap (turn sideways) Ena cards to pay for a Horobito, then place it in the first open line, starting at line 1 of 5. Both players finish summoning before battles begin.</span><figure class="guide-figure"><svg viewBox="0 0 198 66" aria-hidden="true"><g transform="translate(56 33) rotate(0)" color="#a4d6ca"><rect x="-16" y="-23" width="32" height="46" rx="4" fill="#244246" stroke="currentColor"></rect><rect x="-12.5" y="-19.5" width="25" height="39" rx="2" fill="none" stroke="currentColor" stroke-opacity=".4"></rect><g fill="#bfe5de"><path d="M0-10C2-4 3-2 10 0C3 2 2 4 0 10C-2 4-3 2-10 0C-3-2-2-4 0-10Z"></path></g></g><path d="M83 33h23m-6-5 6 5-6 5" fill="none" stroke="#e3ad7d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><g transform="translate(137 33) rotate(90)" color="#a4d6ca"><rect x="-16" y="-23" width="32" height="46" rx="4" fill="#244246" stroke="currentColor"></rect><rect x="-12.5" y="-19.5" width="25" height="39" rx="2" fill="none" stroke="currentColor" stroke-opacity=".4"></rect><g fill="#bfe5de"><path d="M0-10C2-4 3-2 10 0C3 2 2 4 0 10C-2 4-3 2-10 0C-3-2-2-4 0-10Z"></path></g></g></svg><figcaption><strong>Tap Ena</strong><small>Upright → sideways</small></figcaption></figure></dd>
+      <dt>Overbeat</dt><dd class="has-figure"><span class="rule-copy">Stack a higher-cost Horobito on an eligible one you already have in play. Tap Ena cards for only the cost difference.</span><figure class="guide-figure"><svg viewBox="0 0 198 66" aria-hidden="true"><g transform="translate(50 35) rotate(-8)" color="#d99b73"><rect x="-16" y="-23" width="32" height="46" rx="4" fill="#432938" stroke="currentColor"></rect><rect x="-12.5" y="-19.5" width="25" height="39" rx="2" fill="none" stroke="currentColor" stroke-opacity=".4"></rect><path d="M-8 3a9 9 0 1 1 13-12A7 7 0 0 0-8 3Z" fill="#e5a576"></path><text y="15" text-anchor="middle" fill="#ffe1b4" font-size="10" font-weight="700">2</text></g><path d="M76 34h23m-6-5 6 5-6 5" fill="none" stroke="#e3ad7d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><g transform="translate(116 37) rotate(-10)" color="#d99b73"><rect x="-16" y="-23" width="32" height="46" rx="4" fill="#432938" stroke="currentColor"></rect><rect x="-12.5" y="-19.5" width="25" height="39" rx="2" fill="none" stroke="currentColor" stroke-opacity=".4"></rect><path d="M-8 3a9 9 0 1 1 13-12A7 7 0 0 0-8 3Z" fill="#e5a576"></path><text y="15" text-anchor="middle" fill="#ffe1b4" font-size="10" font-weight="700">2</text></g><g transform="translate(136 32) rotate(0)" color="#efbc85"><rect x="-16" y="-23" width="32" height="46" rx="4" fill="#5d3737" stroke="currentColor"></rect><rect x="-12.5" y="-19.5" width="25" height="39" rx="2" fill="none" stroke="currentColor" stroke-opacity=".4"></rect><path d="M-8 3a9 9 0 1 1 13-12A7 7 0 0 0-8 3Z" fill="#e5a576"></path><text y="15" text-anchor="middle" fill="#ffe1b4" font-size="10" font-weight="700">5</text></g><path d="m162 10 2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#edab71"></path></svg><figcaption><strong>Overbeat</strong><small>Cost 5 − 2 = 3 Ena</small></figcaption></figure></dd>
+      <dt>Ena Draw</dt><dd class="has-figure"><span class="rule-copy">At the end of the round, draw one card for each untapped Ena card, then untap all your Ena.</span><figure class="guide-figure"><svg viewBox="0 0 198 66" aria-hidden="true"><g transform="translate(46 34) rotate(0)" color="#a4d6ca"><rect x="-16" y="-23" width="32" height="46" rx="4" fill="#244246" stroke="currentColor"></rect><rect x="-12.5" y="-19.5" width="25" height="39" rx="2" fill="none" stroke="currentColor" stroke-opacity=".4"></rect><g fill="#bfe5de"><path d="M0-10C2-4 3-2 10 0C3 2 2 4 0 10C-2 4-3 2-10 0C-3-2-2-4 0-10Z"></path></g></g><g transform="translate(69 34) rotate(0)" color="#a4d6ca"><rect x="-16" y="-23" width="32" height="46" rx="4" fill="#244246" stroke="currentColor"></rect><rect x="-12.5" y="-19.5" width="25" height="39" rx="2" fill="none" stroke="currentColor" stroke-opacity=".4"></rect><g fill="#bfe5de"><path d="M0-10C2-4 3-2 10 0C3 2 2 4 0 10C-2 4-3 2-10 0C-3-2-2-4 0-10Z"></path></g></g><path d="M91 33h23m-6-5 6 5-6 5" fill="none" stroke="#e3ad7d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><g transform="translate(132 35) rotate(-12)" color="#d99b73"><rect x="-16" y="-23" width="32" height="46" rx="4" fill="#432938" stroke="currentColor"></rect><rect x="-12.5" y="-19.5" width="25" height="39" rx="2" fill="none" stroke="currentColor" stroke-opacity=".4"></rect></g><g transform="translate(151 33) rotate(10)" color="#d99b73"><rect x="-16" y="-23" width="32" height="46" rx="4" fill="#432938" stroke="currentColor"></rect><rect x="-12.5" y="-19.5" width="25" height="39" rx="2" fill="none" stroke="currentColor" stroke-opacity=".4"></rect><g fill="#deab83"><path d="M0-10C2-4 3-2 10 0C3 2 2 4 0 10C-2 4-3 2-10 0C-3-2-2-4 0-10Z"></path></g></g></svg><figcaption><strong>Ena Draw</strong><small>2 untapped Ena → draw 2</small></figcaption></figure></dd>
+     </dl></section>
+     <section aria-labelledby="battle-guide-title"><h3 id="battle-guide-title">Fight &amp; resolve</h3><dl class="guide-basics">
+      <dt>Battle</dt><dd class="has-figure"><span class="rule-copy">Fight across five lines in order, skipping empty ones. Each line has room for one Horobito per player. Players go back and forth playing a Boost or Waza, or passing. Once both pass in a row, compare power: the winner damages the opposing Horobito and player. If unopposed, hit the player; if tied, only the Horobito take damage.</span><figure class="guide-figure"><svg viewBox="0 0 198 66" aria-hidden="true"><g transform="translate(25 0)" stroke="#f0be88"><rect x="-14" y="2" width="28" height="62" rx="5" fill="#523137" stroke-opacity="1"></rect><rect x="-5.5" y="8" width="11" height="14" rx="2" fill="#543645" stroke-opacity=".7"></rect><rect x="-5.5" y="43" width="11" height="14" rx="2" fill="#314549" stroke-opacity=".7"></rect><text x="0" y="36.5" text-anchor="middle" fill="#f0be88" stroke="none" font-weight="700" font-size="10">1</text></g><g transform="translate(62 0)" stroke="#a8837a"><rect x="-14" y="2" width="28" height="62" rx="5" fill="#29202c" stroke-opacity="0.58"></rect><rect x="-5.5" y="8" width="11" height="14" rx="2" fill="#543645" stroke-opacity=".7"></rect><rect x="-5.5" y="43" width="11" height="14" rx="2" fill="#314549" stroke-opacity=".7"></rect><text x="0" y="36.5" text-anchor="middle" fill="#a8837a" stroke="none" font-weight="700" font-size="10">2</text></g><g transform="translate(99 0)" stroke="#a8837a"><rect x="-14" y="2" width="28" height="62" rx="5" fill="#29202c" stroke-opacity="0.58"></rect><rect x="-5.5" y="8" width="11" height="14" rx="2" fill="#543645" stroke-opacity=".7"></rect><rect x="-5.5" y="43" width="11" height="14" rx="2" fill="#314549" stroke-opacity=".7"></rect><text x="0" y="36.5" text-anchor="middle" fill="#a8837a" stroke="none" font-weight="700" font-size="10">3</text></g><g transform="translate(136 0)" stroke="#a8837a"><rect x="-14" y="2" width="28" height="62" rx="5" fill="#29202c" stroke-opacity="0.58"></rect><rect x="-5.5" y="8" width="11" height="14" rx="2" fill="#543645" stroke-opacity=".7"></rect><rect x="-5.5" y="43" width="11" height="14" rx="2" fill="#314549" stroke-opacity=".7"></rect><text x="0" y="36.5" text-anchor="middle" fill="#a8837a" stroke="none" font-weight="700" font-size="10">4</text></g><g transform="translate(173 0)" stroke="#a8837a"><rect x="-14" y="2" width="28" height="62" rx="5" fill="#29202c" stroke-opacity="0.58"></rect><rect x="-5.5" y="8" width="11" height="14" rx="2" fill="#543645" stroke-opacity=".7"></rect><rect x="-5.5" y="43" width="11" height="14" rx="2" fill="#314549" stroke-opacity=".7"></rect><text x="0" y="36.5" text-anchor="middle" fill="#a8837a" stroke="none" font-weight="700" font-size="10">5</text></g></svg><figcaption><strong>Five battle lines</strong><small>Resolve lines 1 → 5</small></figcaption></figure></dd>
+      <dt>Boost</dt><dd class="has-figure"><span class="rule-copy">Tap Ena to pay the Boost cost of a Horobito in your hand. Add its Boost power to your fighter in that line instead of summoning it.</span><figure class="guide-figure"><svg viewBox="0 0 198 66" aria-hidden="true"><g transform="translate(28 26) rotate(0)" color="#d99b73"><rect x="-16" y="-23" width="32" height="46" rx="4" fill="#432938" stroke="currentColor"></rect><rect x="-12.5" y="-19.5" width="25" height="39" rx="2" fill="none" stroke="currentColor" stroke-opacity=".4"></rect><path d="M-8 3a9 9 0 1 1 13-12A7 7 0 0 0-8 3Z" fill="#e5a576"></path><text y="15" text-anchor="middle" fill="#ffe1b4" font-size="10" font-weight="700"></text></g><g transform="translate(99 26) rotate(0)" color="#a4d6ca"><rect x="-16" y="-23" width="32" height="46" rx="4" fill="#244246" stroke="currentColor"></rect><rect x="-12.5" y="-19.5" width="25" height="39" rx="2" fill="none" stroke="currentColor" stroke-opacity=".4"></rect><g fill="#bfe5de"><path d="M0-10C2-4 3-2 10 0C3 2 2 4 0 10C-2 4-3 2-10 0C-3-2-2-4 0-10Z"></path></g></g><g transform="translate(171 26) rotate(0)" color="#efbc85"><rect x="-16" y="-23" width="32" height="46" rx="4" fill="#593839" stroke="currentColor"></rect><rect x="-12.5" y="-19.5" width="25" height="39" rx="2" fill="none" stroke="currentColor" stroke-opacity=".4"></rect><path d="M-8 3a9 9 0 1 1 13-12A7 7 0 0 0-8 3Z" fill="#e5a576"></path><text y="15" text-anchor="middle" fill="#ffe1b4" font-size="10" font-weight="700"></text></g><g fill="#f4c394" text-anchor="middle" font-size="18" font-weight="700"><text x="63" y="33">+</text><text x="136" y="33">=</text></g><g fill="#ffe1b4" text-anchor="middle" font-size="16" font-weight="700"><text x="28" y="65">3,000</text><text x="99" y="65" fill="#c0e5df">2,000</text><text x="171" y="65">5,000</text></g></svg><figcaption><strong>Boost power example</strong><small>Power + Boost = Power</small></figcaption></figure></dd>
+      <dt>Waza</dt><dd class="has-figure"><span class="rule-copy">Tap Ena to pay for a Waza from your hand. Add its power to your fighter in that line and resolve any effects that apply.</span><figure class="guide-figure"><svg viewBox="0 0 198 66" aria-hidden="true"><g transform="translate(28 26) rotate(0)" color="#d99b73"><rect x="-16" y="-23" width="32" height="46" rx="4" fill="#432938" stroke="currentColor"></rect><rect x="-12.5" y="-19.5" width="25" height="39" rx="2" fill="none" stroke="currentColor" stroke-opacity=".4"></rect><path d="M-8 3a9 9 0 1 1 13-12A7 7 0 0 0-8 3Z" fill="#e5a576"></path><text y="15" text-anchor="middle" fill="#ffe1b4" font-size="10" font-weight="700"></text></g><g transform="translate(99 26) rotate(0)" color="#ecaa91"><rect x="-16" y="-23" width="32" height="46" rx="4" fill="#533041" stroke="currentColor"></rect><rect x="-12.5" y="-19.5" width="25" height="39" rx="2" fill="none" stroke="currentColor" stroke-opacity=".4"></rect><path d="M2-13-8 2h7l-2 11L9-3H2z" fill="#e9ac88"></path></g><g transform="translate(171 26) rotate(0)" color="#efbc85"><rect x="-16" y="-23" width="32" height="46" rx="4" fill="#593839" stroke="currentColor"></rect><rect x="-12.5" y="-19.5" width="25" height="39" rx="2" fill="none" stroke="currentColor" stroke-opacity=".4"></rect><path d="M-8 3a9 9 0 1 1 13-12A7 7 0 0 0-8 3Z" fill="#e5a576"></path><text y="15" text-anchor="middle" fill="#ffe1b4" font-size="10" font-weight="700"></text></g><path d="M184 5l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd18b"></path><g fill="#f4c394" text-anchor="middle" font-size="18" font-weight="700"><text x="63" y="33">+</text><text x="136" y="33">=</text></g><g fill="#ffe1b4" text-anchor="middle" font-size="16" font-weight="700"><text x="28" y="65">3,000</text><text x="99" y="65" fill="#ffbfa8">3,000</text><text x="171" y="65">6,000</text></g></svg><figcaption><strong>Waza power example</strong><small>6,000 power + Card Effect</small></figcaption></figure></dd>
+      <dt>Damage</dt><dd class="has-figure"><span class="rule-copy">The first hit turns a Horobito or Heart sideways. Another hit breaks it.</span><figure class="guide-figure"><svg viewBox="0 0 198 66" aria-hidden="true"><g transform="translate(29 33) rotate(0)" color="#d99b73"><rect x="-16" y="-23" width="32" height="46" rx="4" fill="#432938" stroke="currentColor"></rect><rect x="-12.5" y="-19.5" width="25" height="39" rx="2" fill="none" stroke="currentColor" stroke-opacity=".4"></rect><g fill="#ef9e9b"><path d="M0 8C-5 4-11 0-10-5C-9-9-3-10 0-5C3-10 9-9 10-5C11 0 5 4 0 8Z"></path></g></g><path d="M49 33h23m-6-5 6 5-6 5" fill="none" stroke="#e3ad7d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><g transform="translate(99 33) rotate(90)" color="#d99b73"><rect x="-16" y="-23" width="32" height="46" rx="4" fill="#432938" stroke="currentColor"></rect><rect x="-12.5" y="-19.5" width="25" height="39" rx="2" fill="none" stroke="currentColor" stroke-opacity=".4"></rect><g transform="rotate(-90)" fill="#ef9e9b"><path d="M0 8C-5 4-11 0-10-5C-9-9-3-10 0-5C3-10 9-9 10-5C11 0 5 4 0 8Z"></path></g></g><path d="M126 33h23m-6-5 6 5-6 5" fill="none" stroke="#e3ad7d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><g transform="translate(175 34) scale(1)" fill="#ef9e9b"><path d="M-3 7C-9 2-11-1-9-6c2-4 7-3 9 1l-3 5 3 2zM3 8l1-7-3-2 3-6c4-4 9 0 7 4C10 2 6 6 3 8z"></path><path opacity=".7" d="m-17-7 5 1-3 3zm28-7 3-3v6zm1 21 4 2-5 3z"></path></g></svg><figcaption><strong>Heart damage</strong><small>Upright → downed → broken</small></figcaption></figure></dd>
+      <dt>Triggers</dt><dd class="has-figure"><span class="rule-copy">When one of your Hearts breaks, check the card after damage is resolved. If it has a Trigger you can use, you may reveal it and follow the effect. Otherwise, add the card to your hand.</span><figure class="guide-figure"><svg viewBox="0 0 198 66" aria-hidden="true"><g transform="translate(30 34) scale(1.55)" fill="#ef9e9b"><path d="M-3 7C-9 2-11-1-9-6c2-4 7-3 9 1l-3 5 3 2zM3 8l1-7-3-2 3-6c4-4 9 0 7 4C10 2 6 6 3 8z"></path><path opacity=".7" d="m-17-7 5 1-3 3zm28-7 3-3v6zm1 21 4 2-5 3z"></path></g><path d="M53 33h23m-6-5 6 5-6 5" fill="none" stroke="#e3ad7d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><g transform="translate(105 33) rotate(0)" color="#efbc85"><rect x="-16" y="-23" width="32" height="46" rx="4" fill="#593839" stroke="currentColor"></rect><rect x="-12.5" y="-19.5" width="25" height="39" rx="2" fill="none" stroke="currentColor" stroke-opacity=".4"></rect><g fill="#ffe0a1"><path d="M0-10C2-4 3-2 10 0C3 2 2 4 0 10C-2 4-3 2-10 0C-3-2-2-4 0-10Z"></path></g></g><path d="M126 33h13m0 0 15-12m-15 12 15 12" fill="none" stroke="#e3ad7d" stroke-width="1.5" stroke-linecap="round"></path><path d="m166 11 2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd18b"></path><rect x="160" y="40" width="13" height="15" rx="2" fill="#373143" stroke="#d5a089"></rect></svg><figcaption><strong>Heart Trigger</strong><small>Use Trigger or keep card</small></figcaption></figure></dd>
+      <dt>Round end</dt><dd>Slide Horobito toward line 1 to fill gaps. The line 1 winner goes first next round; if no one won, swap who goes first.</dd>
+     </dl></section>
+   </div><p><span class="guide-goal"><b>How to win</b> Deal damage when your opponent has no Hearts left, or win when they can’t draw during their Draw step.</span><a target="_blank" rel="noreferrer" href="https://www.takaratomy.co.jp/products/horobeat-cardgame/img/common/rule/hb_rule_general_261114_3.pdf">Official comprehensive rules (Japanese)</a></p></template>
 <script>
 (()=>{
 const cards = {
@@ -3989,7 +4105,18 @@ function visualDeck(name, list, catalog, esc, deckSize=50){
 }
 function closePopup(){if(dialog.open)dialog.close()}
 dialog.querySelector('.dialog-close').addEventListener('click',closePopup);
-function modal(html){db.innerHTML=html;if(!dialog.open)dialog.showModal()}
+function modal(html,labelId){
+ db.innerHTML=html;
+ db.scrollTop=0;
+ if(labelId){dialog.setAttribute('aria-labelledby',labelId);db.tabIndex=0}
+ else{dialog.removeAttribute('aria-labelledby');db.removeAttribute('tabindex')}
+ if(!dialog.open)dialog.showModal();
+}
+dialog.addEventListener('close',()=>{
+ if(dialog.open)return;
+ dialog.removeAttribute('aria-labelledby');
+ db.removeAttribute('tabindex');
+});
 db.onclick=ev=>{
  const open=ev.target.closest('[data-open-local-deck]')?.dataset?.openLocalDeck;
  if(open){
@@ -4018,7 +4145,7 @@ db.onclick=ev=>{
  if(ev.target.closest('[data-confirm-leave]')){dialog.close();goHome(true,leaveToArena)}
 };
 document.querySelector('#home').onclick=()=>goHome();
-document.querySelector('#help').onclick=()=>modal('<h2>How to play</h2><ol><li>Drag a highlighted card to a legal destination, or click the card and then its highlighted destination. Each player’s face-up Ena is directly below their Hearts. Bright cards are ready; dimmed cards are spent.</li><li>Keep six cards or redraw once. Both players start with five Hearts and one Ena.</li><li>Charge up to one card as Ena, then summon to the first empty line or stack a higher-cost unit on a lower-cost one with Overbeat. Pay only the difference when stacking.</li><li>In battle, players alternate Waza, Boosts and passes. Two passes settle the line. Higher power wins; a tie damages both units.</li><li>Damage downs a standing unit or Heart; a second hit destroys it. Resolve any broken Heart triggers. Win with a hit after your opponent is out of Hearts, or if they cannot draw at the start of their summon phase.</li><li>At round end, units slide inward. Draw for unspent Ena, then refresh it all. Winner of line 1 takes next round’s initiative; otherwise it changes hands.</li></ol><p>The higher opening die roll goes first. Ties are rerolled. <a target="_blank" rel="noreferrer" href="https://www.takaratomy.co.jp/products/horobeat-cardgame/img/common/rule/hb_rule_general_261114_3.pdf">Official comprehensive rules (Japanese)</a>.</p>');
+document.querySelector('#help').onclick=()=>modal(document.querySelector('#how-to-play-guide').innerHTML,'guide-concept-title');
 root.addEventListener('input',ev=>{
  if(!builderOpen)return;
  const el=ev.target;
